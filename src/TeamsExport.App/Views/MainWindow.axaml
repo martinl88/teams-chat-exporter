@@ -1,0 +1,313 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TeamsExport.App.ViewModels"
+        x:Class="TeamsExport.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Teams Chat Exporter" Icon="avares://TeamsExport.App/Assets/TeamsExport.ico"
+        Width="1140" Height="1000" MinWidth="810" MinHeight="570"
+        WindowStartupLocation="CenterScreen" Foreground="{DynamicResource Ink}">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Ink">#202842</SolidColorBrush>
+        <SolidColorBrush x:Key="Muted">#505A76</SolidColorBrush>
+        <SolidColorBrush x:Key="Line">#D8DEEF</SolidColorBrush>
+        <SolidColorBrush x:Key="Card">#FDFDFF</SolidColorBrush>
+        <SolidColorBrush x:Key="SoftBlue">#EFF2FC</SolidColorBrush>
+        <SolidColorBrush x:Key="BlueTint">#E2E8FC</SolidColorBrush>
+        <SolidColorBrush x:Key="Navy">#283664</SolidColorBrush>
+    </Window.Resources>
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#F1F4FD" Offset="0"/>
+            <GradientStop Color="#E8EDFC" Offset="0.58"/>
+            <GradientStop Color="#EBEAF8" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Window.Styles>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontFamily" Value="Cambria, Georgia"/>
+            <Setter Property="FontSize" Value="23"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        </Style>
+        <Style Selector="TextBlock.muted">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style Selector="TextBlock.kicker">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="LetterSpacing" Value="1.6"/>
+            <Setter Property="Foreground" Value="#4853A2"/>
+        </Style>
+        <Style Selector="TextBlock.field">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="{StaticResource Card}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style Selector="Button.strong">
+            <Setter Property="Background" Value="#525BB5"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,8"/>
+        </Style>
+        <Style Selector="Button.strong:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#444C9C"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.strong:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BlueTint}"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        </Style>
+        <Style Selector="Button.header-outline">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#F3F6FF"/>
+            <Setter Property="BorderBrush" Value="#A6B5E8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.header-outline:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#405286"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#C3CFFF"/>
+        </Style>
+        <Style Selector="Button.header-outline:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#334476"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#C3CFFF"/>
+        </Style>
+        <Style Selector="Button.header-outline:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#919BB6"/>
+            <Setter Property="BorderBrush" Value="#56638A"/>
+        </Style>
+        <Style Selector="NumericUpDown.message-limit /template/ TextBox#PART_TextBox">
+            <Setter Property="AutomationProperties.Name" Value="Max messages per chat"/>
+        </Style>
+        <Style Selector="ListBox.activity-log ListBoxItem">
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Padding" Value="10,2"/>
+        </Style>
+        <Style Selector="CalendarDatePicker.from-limit /template/ TextBox#PART_TextBox">
+            <Setter Property="AutomationProperties.Name" Value="From date"/>
+        </Style>
+        <Style Selector="CalendarDatePicker.to-limit /template/ TextBox#PART_TextBox">
+            <Setter Property="AutomationProperties.Name" Value="To date"/>
+        </Style>
+        <Style Selector="CalendarDatePicker.export-date /template/ Button#PART_Button">
+            <Setter Property="AutomationProperties.Name" Value="Open calendar"/>
+            <Setter Property="ToolTip.Tip" Value="Open calendar"/>
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Margin" Value="0,2,2,2"/>
+            <Setter Property="Foreground" Value="{StaticResource Navy}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                        <Path Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stroke="{TemplateBinding Foreground}" StrokeThickness="1.4"
+                              Data="M 2,4 H 14 V 14 H 2 Z M 2,7 H 14 M 5,2 V 5 M 11,2 V 5"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="CalendarDatePicker.export-date /template/ Button#PART_Button:pointerover, CalendarDatePicker.export-date /template/ Button#PART_Button:focus-visible">
+            <Setter Property="Background" Value="{StaticResource BlueTint}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="22" RowSpacing="13">
+        <Border Background="{StaticResource Navy}" CornerRadius="15" Padding="22,15">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="MICROSOFT TEAMS / LOCAL ARCHIVE" Foreground="#BEC9FF"
+                               FontSize="10" FontWeight="Bold" LetterSpacing="1.8"/>
+                    <TextBlock Text="Teams Chat Exporter" Foreground="{StaticResource Card}"
+                               FontFamily="Cambria, Georgia" FontSize="32"/>
+                    <TextBlock Text="Save selected conversations as readable, offline HTML."
+                               Foreground="#DFE6FF" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="7" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding AccountLabel}" Foreground="#DFE6FF" FontSize="12"
+                               TextTrimming="CharacterEllipsis" MaxWidth="240" HorizontalAlignment="Right"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Classes="header-outline" Content="Refresh chats" Command="{Binding RefreshCommand}"/>
+                        <Button Content="{Binding AccountAction}" Command="{Binding AccountCommand}"
+                                Background="{StaticResource BlueTint}" Foreground="{StaticResource Navy}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,380" ColumnSpacing="13">
+            <Border Classes="panel">
+                <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2">
+                            <TextBlock Classes="kicker" Text="01 / CHOOSE"/>
+                            <TextBlock Classes="section" Text="Conversations"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="{StaticResource BlueTint}" CornerRadius="12" Padding="10,5" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding SelectionLabel}" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                    </Grid>
+                    <TextBox Grid.Row="1" Text="{Binding Search, Mode=TwoWay}" PlaceholderText="Search chats or participants"
+                             AutomationProperties.Name="Search chats or participants" IsEnabled="{Binding CanEdit}"/>
+                    <TextBlock Grid.Row="2" Classes="muted" Text="Select all applies to the whole chat type, even while searching."
+                               TextWrapping="Wrap"/>
+                    <Grid Grid.Row="3">
+                        <Border Background="{StaticResource SoftBlue}" CornerRadius="10" Padding="20"
+                                IsVisible="{Binding HasNoVisibleChats}">
+                            <TextBlock Text="{Binding ChatHint}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+                        </Border>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      IsEnabled="{Binding CanEdit}">
+                            <ItemsControl ItemsSource="{Binding VisibleGroups}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><StackPanel Spacing="7"/></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ChatGroupViewModel">
+                                        <Expander Header="{Binding Label}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                  Background="{StaticResource SoftBlue}" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                                            <StackPanel Spacing="4">
+                                                <CheckBox Content="{Binding SelectLabel}" IsChecked="{Binding AllSelected, Mode=OneWay}"
+                                                          Command="{Binding ToggleAllCommand}" FontWeight="SemiBold"/>
+                                                <ItemsControl ItemsSource="{Binding VisibleChats}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ChatItemViewModel">
+                                                            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0"
+                                                                    Padding="0,5">
+                                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                          AutomationProperties.Name="{Binding Chat.Title}"
+                                                                          HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                                                        <StackPanel Spacing="2">
+                                                                            <TextBlock Text="{Binding Chat.Title}" FontWeight="SemiBold"
+                                                                                       TextTrimming="CharacterEllipsis"
+                                                                                       ToolTip.Tip="{Binding Chat.Title}"/>
+                                                                            <TextBlock Classes="muted" Text="{Binding Chat.Participants}"
+                                                                                       TextTrimming="CharacterEllipsis"
+                                                                                       ToolTip.Tip="{Binding Chat.Participants}"/>
+                                                                        </StackPanel>
+                                                                        <TextBlock Grid.Column="1" Classes="muted" Text="{Binding LastUpdated}"
+                                                                                   VerticalAlignment="Center"/>
+                                                                    </Grid>
+                                                                </CheckBox>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Expander>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Classes="panel">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="9">
+                    <StackPanel Spacing="2">
+                        <TextBlock Classes="kicker" Text="02 / CONFIGURE"/>
+                        <TextBlock Classes="section" Text="Export settings"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  AllowAutoHide="False">
+                        <StackPanel Spacing="5" Margin="0,0,5,0" IsEnabled="{Binding CanEdit}">
+                            <TextBlock Classes="field" Text="Export folder"/>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="7">
+                                <TextBox Text="{Binding OutputFolder, Mode=TwoWay}" AutomationProperties.Name="Export folder"
+                                         ToolTip.Tip="{Binding OutputFolder}"/>
+                                <Button Grid.Column="1" Content="Browse..." Command="{Binding BrowseCommand}"/>
+                            </Grid>
+                            <CheckBox Content="Include embedded images" IsChecked="{Binding IncludeImages, Mode=TwoWay}"/>
+                            <Border Height="1" Background="{StaticResource Line}"/>
+                            <TextBlock Classes="field" Text="Messages"/>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <RadioButton GroupName="MessageScope" Content="All messages"
+                                             IsChecked="{Binding !IsLimited, Mode=TwoWay}"/>
+                                <RadioButton GroupName="MessageScope" Content="Limit by date or count"
+                                             IsChecked="{Binding IsLimited, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <Border Background="{StaticResource SoftBlue}" CornerRadius="8" Padding="10,8"
+                                    IsVisible="{Binding IsLimited}" IsEnabled="{Binding CanEditLimits}">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Classes="muted" Text="Dates are optional and inclusive." TextWrapping="Wrap"/>
+                                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="6" ColumnSpacing="8">
+                                        <TextBlock Classes="field" Text="From" VerticalAlignment="Center"/>
+                                        <CalendarDatePicker Grid.Column="1" Classes="export-date from-limit" SelectedDate="{Binding From, Mode=TwoWay}"
+                                                            PlaceholderText="No start date" HorizontalAlignment="Stretch"/>
+                                        <Button Grid.Column="2" Content="Clear" Command="{Binding ClearFromCommand}"
+                                                AutomationProperties.Name="Clear From date" VerticalAlignment="Stretch"/>
+                                        <TextBlock Grid.Row="1" Classes="field" Text="To" VerticalAlignment="Center"/>
+                                        <CalendarDatePicker Grid.Row="1" Grid.Column="1" Classes="export-date to-limit" SelectedDate="{Binding To, Mode=TwoWay}"
+                                                            PlaceholderText="No end date" HorizontalAlignment="Stretch"/>
+                                        <Button Grid.Row="1" Grid.Column="2" Content="Clear" Command="{Binding ClearToCommand}"
+                                                AutomationProperties.Name="Clear To date" VerticalAlignment="Stretch"/>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,110" ColumnSpacing="8">
+                                        <TextBlock Classes="field" Text="Max messages per chat" VerticalAlignment="Center"/>
+                                        <NumericUpDown Grid.Column="1" Classes="message-limit" Value="{Binding MaxMessages, Mode=TwoWay}"
+                                                       Minimum="0" Maximum="2147483647" FormatString="0" PlaceholderText="No limit"
+                                                       ShowButtonSpinner="False" AllowSpin="False"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Spacing="5">
+                        <CheckBox Content="Open export folder when done" IsChecked="{Binding OpenWhenDone, Mode=TwoWay}"
+                                  IsEnabled="{Binding CanEdit}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Classes="strong" Content="Export selected chats" Command="{Binding ExportCommand}"/>
+                            <Button Content="{Binding CancelLabel}" Command="{Binding CancelCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Classes="panel" Padding="16,12">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <TextBlock Classes="kicker" Text="03 / ACTIVITY" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Classes="muted" Text="{Binding ChatProgress}" VerticalAlignment="Center"/>
+                    <Button Grid.Column="2" Content="Open export folder" Command="{Binding OpenFolderCommand}"/>
+                </Grid>
+                <TextBlock Grid.Row="1" FontWeight="SemiBold" Text="{Binding Status}" TextWrapping="Wrap" MaxLines="3"
+                           TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Status}"/>
+                <Grid Grid.Row="2" ColumnDefinitions="*,2*" ColumnSpacing="14">
+                    <StackPanel Spacing="3">
+                        <TextBlock Classes="muted" Text="Overall export"/>
+                        <ProgressBar Value="{Binding OverallPercent}" AutomationProperties.Name="Overall export progress"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="3">
+                        <TextBlock Classes="muted" Text="{Binding ProgressDetail}" TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding ProgressDetail}"/>
+                        <ProgressBar Value="{Binding MessagePercent}" IsIndeterminate="{Binding IsFetching}"
+                                     AutomationProperties.Name="Current chat progress"/>
+                    </StackPanel>
+                </Grid>
+                <ListBox x:Name="ActivityLog" Classes="activity-log" Grid.Row="3" Height="103" ItemsSource="{Binding Log}"
+                         AutomationProperties.Name="Export activity log"
+                         Background="{StaticResource SoftBlue}" BorderThickness="0" CornerRadius="6"
+                         FontFamily="Consolas, Menlo, DejaVu Sans Mono, monospace" FontSize="13">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="16"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

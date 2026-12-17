@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Teams Chat Exporter</title>
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1">
+      <stop stop-color="#23346E"/>
+      <stop offset="1" stop-color="#3F4796"/>
+    </linearGradient>
+    <linearGradient id="chat" x2="0" y2="1">
+      <stop stop-color="#858EFF"/>
+      <stop offset="1" stop-color="#5A65D5"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="57" fill="url(#tile)"/>
+  <rect x="9" y="9" width="238" height="238" rx="56" fill="none" stroke="#AAB7FF" stroke-opacity=".35" stroke-width="2"/>
+
+  <circle cx="192" cy="58" r="17" fill="#A6B2FF"/>
+  <path d="M179 81h26a18 18 0 0 1 18 18v16h-62V99a18 18 0 0 1 18-18Z" fill="#8594EF"/>
+  <circle cx="145" cy="53" r="20" fill="#CCD4FF"/>
+  <path d="M129 81h32a20 20 0 0 1 20 20v23h-72v-23a20 20 0 0 1 20-20Z" fill="#A6B2FF"/>
+
+  <path d="M52 62h64a20 20 0 0 1 20 20v58a20 20 0 0 1-20 20H82l-25 18v-18h-5a20 20 0 0 1-20-20V82a20 20 0 0 1 20-20Z" fill="url(#chat)"/>
+  <path d="M62 90h44v13H91v34H77v-34H62Z" fill="#FFF"/>
+
+  <path d="M178 130v49m-20-20 20 20 20-20M137 182v18a9 9 0 0 0 9 9h64a9 9 0 0 0 9-9v-18"
+        fill="none" stroke="#B7E9FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
